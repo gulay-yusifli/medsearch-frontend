@@ -6,17 +6,56 @@ import HomePage from "./pages/HomePage.jsx";
 import ResultsPage from "./pages/ResultsPage.jsx";
 import PharmacyDetailPage from "./pages/PharmacyDetailPage.jsx";
 import ProfilePage from "./pages/ProfilePage.jsx";
+import { RequireAuth, RequireGuest } from "./components/RouteGuards.jsx";
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Navigate to="/auth" replace />} />
-        <Route path="/auth" element={<AuthPage />} />
-        <Route path="/home" element={<HomePage />} />
-        <Route path="/results" element={<ResultsPage />} />
-        <Route path="/pharmacy/:id" element={<PharmacyDetailPage />} />
-        <Route path="/profile" element={<ProfilePage />} />
+
+        <Route
+          path="/auth"
+          element={
+            <RequireGuest>
+              <AuthPage />
+            </RequireGuest>
+          }
+        />
+
+        <Route
+          path="/home"
+          element={
+            <RequireAuth>
+              <HomePage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/results"
+          element={
+            <RequireAuth>
+              <ResultsPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/pharmacy/:id"
+          element={
+            <RequireAuth>
+              <PharmacyDetailPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <RequireAuth>
+              <ProfilePage />
+            </RequireAuth>
+          }
+        />
+
         <Route path="*" element={<Navigate to="/auth" replace />} />
       </Routes>
     </BrowserRouter>
